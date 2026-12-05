@@ -1,0 +1,317 @@
+---
+title: "Why Data Cleaning Matters"
+subtitle: "Methods and Tools in R"
+author: "Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student ID: 401082343"
+date: "2026-12-09"
+format:
+  revealjs:
+    theme: moon
+    slide-number: true
+    transition: fade
+    embed-resources: true
+    code-overflow: wrap
+    footer: "Data Analysis for Decision-Making | Jose Cayllahua"
+execute:
+  echo: true
+  eval: false
+bibliography: references.bib
+csl: apa.csl
+---
+
+
+## Download the Handout
+
+::: {.center}
+
+Scan the QR code to access the academic handout.
+
+![](./handout_qr.png){width=400px}
+
+Follow along during the presentation.
+
+:::
+
+
+
+
+## What Is Data Cleaning?
+
+Data cleaning means **identifying, investigating, and handling** problems in a dataset.
+
+- Check whether values are missing or invalid
+- Make formats consistent
+- Review repeated records
+- Document every important change
+
+
+
+**Goal:** Make data more suitable for analysis, not simply delete observations.
+
+::: {style="font-size: 0.55em;"}
+Sources: [@rahm2000; @wickham2023].
+:::
+
+
+
+## Why Does Data Cleaning Matter?
+
+- **Accuracy:** fewer misleading results
+- **Consistency:** values follow clear rules
+- **Trust:** decisions rely on better evidence
+- **Reproducibility:** cleaning steps can be repeated
+
+**Business example:** A transaction accidentally recorded twice can inflate reported sales.
+
+
+::: {style="font-size: 0.55em;"}
+Source: [@rahm2000].
+:::
+
+
+## Common Data Quality Problems
+
+| Problem              | Simple example                  |
+|----------------------|---------------------------------|
+| Missing values       | `Age = NA`                      |
+| Invalid values       | `Age = 300`                     |
+| Inconsistent formats | `Berlin` and `berlin`           |
+| Duplicate records    | Same transaction recorded twice |
+
+**Today:** An overview of all four problems, without going deeply into duplicate detection.
+
+
+::: {style="font-size: 0.55em;"}
+Sources: [@rahm2000; @vandenbroeck2005].
+:::
+
+
+
+## A Practical Cleaning Workflow
+
+```{=html}
+<div style="display:flex; align-items:center; gap:8px; margin:40px 0; text-align:center; color:white; font-family:Arial,sans-serif;">
+
+<div style="flex:1; background:#2176AE; padding:25px 5px; border-radius:12px;">
+<strong style="font-size:1.5em;">01</strong><br>
+<strong>Inspect</strong><hr>
+<span style="font-size:0.65em;">Understand<br>the data</span>
+</div>
+
+<span>→</span>
+
+<div style="flex:1; background:#947000; padding:25px 5px; border-radius:12px;">
+<strong style="font-size:1.5em;">02</strong><br>
+<strong>Identify</strong><hr>
+<span style="font-size:0.65em;">Find<br>problems</span>
+</div>
+
+<span>→</span>
+
+<div style="flex:1; background:#B96124; padding:25px 5px; border-radius:12px;">
+<strong style="font-size:1.5em;">03</strong><br>
+<strong>Decide</strong><hr>
+<span style="font-size:0.65em;">Choose<br>a solution</span>
+</div>
+
+<span>→</span>
+
+<div style="flex:1; background:#187D77; padding:25px 5px; border-radius:12px;">
+<strong style="font-size:1.5em;">04</strong><br>
+<strong>Clean</strong><hr>
+<span style="font-size:0.65em;">Apply rules<br>in R</span>
+</div>
+
+<span>→</span>
+
+<div style="flex:1; background:#667B00; padding:25px 5px; border-radius:12px;">
+<strong style="font-size:1.5em;">05</strong><br>
+<strong>Verify</strong><hr>
+<span style="font-size:0.65em;">Check<br>results</span>
+</div>
+
+</div>
+```
+
+**From messy data to reliable information.**
+
+Document your cleaning decisions.
+
+Based on @wickham2023.
+
+::: {style="font-size: 0.55em;"}
+Workflow adapted from general principles in @vandenbroeck2005.
+:::
+
+
+
+
+
+## Common Cleaning Methods {.smaller}
+
+| Method               | Purpose                                            |
+|----------------------|----------------------------------------------------|
+| Check missing values | Understand what information is absent              |
+| Validate ranges      | Flag impossible or unexpected values               |
+| Standardize text     | Make categories consistent                         |
+| Review duplicates    | Confirm whether repeated records are errors        |
+| Verify results       | Check that cleaning did not introduce new problems |
+
+**Important:** Do not automatically remove every row containing `NA`.
+
+::: {style="font-size: 0.55em;"}
+Sources: [@vandenbroeck2005; @wickham2023].
+:::
+
+
+## Useful Tools in R {.smaller}
+
+| Function or package       | What it does                     |
+|---------------------------|----------------------------------|
+| `is.na()`                 | Identifies missing values        |
+| `dplyr::mutate()`         | Creates or changes columns       |
+| `dplyr::filter()`         | Selects rows using conditions    |
+| `stringr::str_to_title()` | Standardizes text capitalization |
+| `janitor::clean_names()`  | Standardizes column names        |
+
+See @wickham2023 and the official package documentation.
+
+
+::: {style="font-size: 0.55em;"}
+Sources: [@wickham2023; @dplyr; @stringr; @janitor].
+:::
+
+## Practical Example: Before Cleaning
+
+| Customer | Age | City    | Sales |
+|----------|----:|---------|------:|
+| Anna     |  25 | Berlin  |   100 |
+| Ben      |  NA | berlin  |   200 |
+| Carlos   | 300 | Hamburg |   150 |
+| Diana    |  30  | BERLIN  |    NA |
+
+**Questions:** Which values are missing? Which age is invalid? Which city names are inconsistent?
+
+
+::: {style="font-size: 0.55em;"}
+Illustrative example using fictional customer data.
+:::
+
+
+## Creating the Customer Dataset
+
+```{r}
+#| eval: false
+library(dplyr)
+library(stringr)
+
+customers <- tibble(
+  customer = c("Anna", "Ben", "Carlos", "Diana"),
+  age = c(25, NA, 300, 30),
+  city = c("Berlin", "berlin", "Hamburg", "BERLIN"),
+  sales = c(100, 200, 150, NA)
+)
+```
+
+- 4 customers.
+- 4 variables: customer, age, city and sales.
+
+::: {style="font-size: 0.55em;"}
+Source: [@wickham2023].
+:::
+
+
+## Cleaning Data with R
+
+```{r}
+#| eval: false
+cleaned <- customers |>
+  mutate(
+    city = str_to_title(city),
+    age = if_else(age < 0 | age > 120, NA_real_, age)
+  )
+```
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+### 01. Standardization
+
+`str_to_title()`
+
+**berlin / BERLIN → Berlin**
+
+Same city, consistent format.
+
+:::
+
+::: {.column width="50%"}
+
+### 02. Validation
+
+`if_else()`
+
+**300 → NA**
+
+Invalid age marked for review.
+
+:::
+
+:::
+
+**Improve data quality without deleting customer records.**
+
+
+::: {style="font-size: 0.55em;"}
+Sources: [@dplyr; @stringr].
+:::
+
+
+## Before and After Cleaning
+
+| Customer | Age before | Age after | City after |
+|----------|-----------:|----------:|------------|
+| Anna     |         25 |        25 | Berlin     |
+| Ben      |         NA |        NA | Berlin     |
+| Carlos   |        300 |        NA | Hamburg    |
+| Diana    |         30 |        30 | Berlin     |
+
+- Invalid age flagged for investigation
+- City names standardized
+- Missing information **retained**, not invented
+
+::: {style="font-size: 0.55em;"}
+Results from the illustrative R example.
+:::
+
+## Interactive Class Exercise: Kahoot!
+
+### Data Cleaning Challenge: Can You Fix the Messy Data?
+
+- 10 interactive questions
+- Practical data quality problems and R functions
+- Individual participation
+
+### How to join
+
+1. Go to [kahoot.it](https://kahoot.it).
+2. Enter the Game PIN.
+3. Choose your nickname.
+
+
+
+## Best Practices and Key Takeaways
+
+- Understand the meaning of each variable
+- Keep a copy of the original data
+- Make cleaning rules explicit
+- Investigate missing values before deleting rows
+- Validate and document the output
+
+### Clean data supports better decisions.
+
+
+## References {.smaller}
+
+::: {#refs}
+:::
