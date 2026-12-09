@@ -1108,9 +1108,6 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 <li>Document every important change</li>
 </ul>
 <p><strong>Goal:</strong> Make data more suitable for analysis, not simply delete observations.</p>
-<div style="font-size: 0.55em;">
-<p>Sources: <span class="citation" data-cites="rahm2000 wickham2023">(<a href="#/references" role="doc-biblioref" onclick>Rahm &amp; Do, 2000</a>; <a href="#/references" role="doc-biblioref" onclick>Wickham et al., 2023</a>)</span>.</p>
-</div>
 </section>
 <section id="why-does-data-cleaning-matter" class="slide level2">
 <h2>Why Does Data Cleaning Matter?</h2>
@@ -1121,9 +1118,6 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 <li><strong>Reproducibility:</strong> cleaning steps can be repeated</li>
 </ul>
 <p><strong>Business example:</strong> A transaction accidentally recorded twice can inflate reported sales.</p>
-<div style="font-size: 0.55em;">
-<p>Source: <span class="citation" data-cites="rahm2000">(<a href="#/references" role="doc-biblioref" onclick>Rahm &amp; Do, 2000</a>)</span>.</p>
-</div>
 </section>
 <section id="common-data-quality-problems" class="slide level2">
 <h2>Common Data Quality Problems</h2>
@@ -1154,9 +1148,6 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 </tbody>
 </table>
 <p><strong>Today:</strong> An overview of all four problems, without going deeply into duplicate detection.</p>
-<div style="font-size: 0.55em;">
-<p>Sources: <span class="citation" data-cites="rahm2000 vandenbroeck2005">(<a href="#/references" role="doc-biblioref" onclick>Rahm &amp; Do, 2000</a>; <a href="#/references" role="doc-biblioref" onclick>Van den Broeck et al., 2005</a>)</span>.</p>
-</div>
 </section>
 <section id="a-practical-cleaning-workflow" class="slide level2">
 <h2>A Practical Cleaning Workflow</h2>
@@ -1203,10 +1194,6 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 </div>
 <p><strong>From messy data to reliable information.</strong></p>
 <p>Document your cleaning decisions.</p>
-<p>Based on <span class="citation" data-cites="wickham2023">Wickham et al. (<a href="#/references" role="doc-biblioref" onclick>2023</a>)</span>.</p>
-<div style="font-size: 0.55em;">
-<p>Workflow adapted from general principles in <span class="citation" data-cites="vandenbroeck2005">Van den Broeck et al. (<a href="#/references" role="doc-biblioref" onclick>2005</a>)</span>.</p>
-</div>
 </section>
 <section id="common-cleaning-methods" class="slide level2 smaller">
 <h2>Common Cleaning Methods</h2>
@@ -1245,9 +1232,6 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 </tbody>
 </table>
 <p><strong>Important:</strong> Do not automatically remove every row containing <code>NA</code>.</p>
-<div style="font-size: 0.55em;">
-<p>Sources: <span class="citation" data-cites="vandenbroeck2005 wickham2023">(<a href="#/references" role="doc-biblioref" onclick>Van den Broeck et al., 2005</a>; <a href="#/references" role="doc-biblioref" onclick>Wickham et al., 2023</a>)</span>.</p>
-</div>
 </section>
 <section id="useful-tools-in-r" class="slide level2 smaller">
 <h2>Useful Tools in R</h2>
@@ -1281,10 +1265,6 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 </tr>
 </tbody>
 </table>
-<p>See <span class="citation" data-cites="wickham2023">Wickham et al. (<a href="#/references" role="doc-biblioref" onclick>2023</a>)</span> and the official package documentation.</p>
-<div style="font-size: 0.55em;">
-<p>Sources: <span class="citation" data-cites="wickham2023 dplyr stringr janitor">(<a href="#/references" role="doc-biblioref" onclick>Firke, n.d.</a>; <a href="#/references" role="doc-biblioref" onclick>Tidyverse, n.d.-a</a>, <a href="#/references" role="doc-biblioref" onclick>n.d.-b</a>; <a href="#/references" role="doc-biblioref" onclick>Wickham et al., 2023</a>)</span>.</p>
-</div>
 </section>
 <section id="practical-example-before-cleaning" class="slide level2">
 <h2>Practical Example: Before Cleaning</h2>
@@ -1346,9 +1326,6 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 <li>4 customers.</li>
 <li>4 variables: customer, age, city and sales.</li>
 </ul>
-<div style="font-size: 0.55em;">
-<p>Source: <span class="citation" data-cites="wickham2023">(<a href="#/references" role="doc-biblioref" onclick>Wickham et al., 2023</a>)</span>.</p>
-</div>
 </section>
 <section id="cleaning-data-with-r" class="slide level2">
 <h2>Cleaning Data with R</h2>
@@ -1372,9 +1349,6 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 <p>Invalid age marked for review.</p>
 </div></div>
 <p><strong>Improve data quality without deleting customer records.</strong></p>
-<div style="font-size: 0.55em;">
-<p>Sources: <span class="citation" data-cites="dplyr stringr">(<a href="#/references" role="doc-biblioref" onclick>Tidyverse, n.d.-a</a>, <a href="#/references" role="doc-biblioref" onclick>n.d.-b</a>)</span>.</p>
-</div>
 </section>
 <section id="before-and-after-cleaning" class="slide level2">
 <h2>Before and After Cleaning</h2>
@@ -1451,6 +1425,9 @@ Jose Cayllahua<br>Email: cayllahua_ichpas.jose@stud.hs-fresenius.de<br>Student I
 </section>
 <section id="references" class="slide level2 smaller scrollable">
 <h2>References</h2>
+<div style="font-size: 0.55em;">
+<p>Source guide: Data quality and cleaning workflow — Rahm &amp; Do; Van den Broeck et al.; Wickham et al. R tools and implementation — Wickham et al.; dplyr, stringr and janitor documentation.</p>
+</div>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-janitor" class="csl-entry" role="listitem">
 Firke, S. (n.d.). <em>Janitor: Simple tools for examining and cleaning dirty data</em>. Retrieved <a href="https://sfirke.github.io/janitor/">https://sfirke.github.io/janitor/</a>

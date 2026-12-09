@@ -16,23 +16,19 @@ execute:
   eval: false
 bibliography: references.bib
 csl: apa.csl
+nocite: |
+  @rahm2000, @wickham2023, @vandenbroeck2005, @dplyr, @stringr, @janitor
 ---
-
 
 ## Download the Handout
 
-::: {.center}
-
+::: center
 Scan the QR code to access the academic handout.
 
-![](./handout_qr.png){width=400px}
+![](./handout_qr.png){width="400px"}
 
 Follow along during the presentation.
-
 :::
-
-
-
 
 ## What Is Data Cleaning?
 
@@ -43,14 +39,7 @@ Data cleaning means **identifying, investigating, and handling** problems in a d
 - Review repeated records
 - Document every important change
 
-
-
 **Goal:** Make data more suitable for analysis, not simply delete observations.
-
-::: {style="font-size: 0.55em;"}
-Sources: [@rahm2000; @wickham2023].
-:::
-
 
 
 ## Why Does Data Cleaning Matter?
@@ -63,11 +52,6 @@ Sources: [@rahm2000; @wickham2023].
 **Business example:** A transaction accidentally recorded twice can inflate reported sales.
 
 
-::: {style="font-size: 0.55em;"}
-Source: [@rahm2000].
-:::
-
-
 ## Common Data Quality Problems
 
 | Problem              | Simple example                  |
@@ -78,12 +62,6 @@ Source: [@rahm2000].
 | Duplicate records    | Same transaction recorded twice |
 
 **Today:** An overview of all four problems, without going deeply into duplicate detection.
-
-
-::: {style="font-size: 0.55em;"}
-Sources: [@rahm2000; @vandenbroeck2005].
-:::
-
 
 
 ## A Practical Cleaning Workflow
@@ -136,14 +114,6 @@ Sources: [@rahm2000; @vandenbroeck2005].
 
 Document your cleaning decisions.
 
-Based on @wickham2023.
-
-::: {style="font-size: 0.55em;"}
-Workflow adapted from general principles in @vandenbroeck2005.
-:::
-
-
-
 
 
 ## Common Cleaning Methods {.smaller}
@@ -158,10 +128,6 @@ Workflow adapted from general principles in @vandenbroeck2005.
 
 **Important:** Do not automatically remove every row containing `NA`.
 
-::: {style="font-size: 0.55em;"}
-Sources: [@vandenbroeck2005; @wickham2023].
-:::
-
 
 ## Useful Tools in R {.smaller}
 
@@ -173,12 +139,7 @@ Sources: [@vandenbroeck2005; @wickham2023].
 | `stringr::str_to_title()` | Standardizes text capitalization |
 | `janitor::clean_names()`  | Standardizes column names        |
 
-See @wickham2023 and the official package documentation.
 
-
-::: {style="font-size: 0.55em;"}
-Sources: [@wickham2023; @dplyr; @stringr; @janitor].
-:::
 
 ## Practical Example: Before Cleaning
 
@@ -187,15 +148,13 @@ Sources: [@wickham2023; @dplyr; @stringr; @janitor].
 | Anna     |  25 | Berlin  |   100 |
 | Ben      |  NA | berlin  |   200 |
 | Carlos   | 300 | Hamburg |   150 |
-| Diana    |  30  | BERLIN  |    NA |
+| Diana    |  30 | BERLIN  |    NA |
 
 **Questions:** Which values are missing? Which age is invalid? Which city names are inconsistent?
-
 
 ::: {style="font-size: 0.55em;"}
 Illustrative example using fictional customer data.
 :::
-
 
 ## Creating the Customer Dataset
 
@@ -215,10 +174,6 @@ customers <- tibble(
 - 4 customers.
 - 4 variables: customer, age, city and sales.
 
-::: {style="font-size: 0.55em;"}
-Source: [@wickham2023].
-:::
-
 
 ## Cleaning Data with R
 
@@ -231,10 +186,8 @@ cleaned <- customers |>
   )
 ```
 
-::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
-
 ### 01. Standardization
 
 `str_to_title()`
@@ -242,11 +195,9 @@ cleaned <- customers |>
 **berlin / BERLIN → Berlin**
 
 Same city, consistent format.
-
 :::
 
 ::: {.column width="50%"}
-
 ### 02. Validation
 
 `if_else()`
@@ -254,17 +205,10 @@ Same city, consistent format.
 **300 → NA**
 
 Invalid age marked for review.
-
 :::
-
-:::
+:::::
 
 **Improve data quality without deleting customer records.**
-
-
-::: {style="font-size: 0.55em;"}
-Sources: [@dplyr; @stringr].
-:::
 
 
 ## Before and After Cleaning
@@ -294,11 +238,9 @@ Results from the illustrative R example.
 
 ### How to join
 
-1. Go to [kahoot.it](https://kahoot.it).
-2. Enter the Game PIN.
-3. Choose your nickname.
-
-
+1.  Go to [kahoot.it](https://kahoot.it).
+2.  Enter the Game PIN.
+3.  Choose your nickname.
 
 ## Best Practices and Key Takeaways
 
@@ -310,8 +252,11 @@ Results from the illustrative R example.
 
 ### Clean data supports better decisions.
 
-
 ## References {.smaller}
+
+::: {style="font-size: 0.55em;"}
+Source guide: Data quality and cleaning workflow — Rahm & Do; Van den Broeck et al.; Wickham et al. R tools and implementation — Wickham et al.; dplyr, stringr and janitor documentation.
+:::
 
 ::: {#refs}
 :::
