@@ -1,156 +1,130 @@
-
 ---
 title: "Why Data Cleaning Matters: Methods and Tools in R"
+shorttitle: "Data Cleaning in R"
 
-subtitle: |
-  Academic Handout
-
-  Data Analysis for Decision-Making
-
-  Prof. Dr. Stephan Huber
-
-  Fresenius University of Applied Sciences
-  
-  Matriculation Number: 401082343
-
-  cayllahua_ichpas.jose@stud.hs-fresenius.de
 
 author:
   - name: "Jose Cayllahua"
     email: "cayllahua_ichpas.jose@stud.hs-fresenius.de"
-    affiliation: "Fresenius University of Applied Sciences"
+    corresponding: true
+    affiliations:
+      - name: "Fresenius University of Applied Sciences"
 
 date: "2026-12-09"
 lang: en
+
+documentmode: stu
+suppress-author-note: true
+suppress-corresponding-paragraph: true
+
+course: "Data Analysis for Decision-Making"
+professor: "Prof. Dr. Stephan Huber"
+duedate: "December 9, 2026"
+
+note: |
+  Matriculation Number: 401082343
+  
+  cayllahua_ichpas.jose@stud.hs-fresenius.de
+
 format:
-  html:
+  apaquarto-html:
+    documentmode: stu
     embed-resources: true
-    toc: true
-    number-sections: true
-    theme: cosmo
-  pdf:
-    classoption: titlepage
+    toc: false
+    number-sections: false
+    include-in-header:
+      text: |
+        <style>
+        main section.level1 > h1, main section.level2 > h2,
+        main h1, main h2 { text-align: left !important; }
+        </style>
+  apaquarto-pdf:
+    documentmode: stu
     papersize: a4
+    a4paper: true
     fontsize: 12pt
-    geometry:
-      - margin=2.54cm
-    number-sections: true
+    number-sections: false
+    include-in-header:
+      text: |
+        \makeatletter
+        \AtBeginDocument{%
+          \renewcommand\section{\@startsection{section}{1}{0pt}{2ex plus .5ex minus .2ex}{.7ex}{\normalfont\normalsize\bfseries\raggedright}}%
+          \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{1.5ex plus .3ex minus .2ex}{.5ex}{\normalfont\normalsize\bfseries\raggedright}}%
+        }
+        \makeatother
+
 bibliography: references.bib
-csl: apa.csl
+meta-analysis: false
+mask: false
+nocite: |
+  @wickham2023, @rahm2000, @vandenbroeck2005,
+  @dplyr, @stringr, @janitor
+
 execute:
   echo: true
   warning: false
   message: false
+
 editor: source
 ---
 
+```{=latex}
+\begin{center}
+\textbf{Abstract}
+\end{center}
+```
 
-# Introduction
+```{=html}
+<p style="text-align:center"><strong>Abstract</strong></p>
+```
 
-Data cleaning is an essential step in data analysis and evidence-based decision-making. Real-world datasets often contain missing values, incorrect entries, inconsistent formats, and repeated records. These problems can reduce the reliability of analytical results and lead to misleading conclusions [@rahm2000].
+Data cleaning improves the reliability of business analysis by identifying missing, invalid and inconsistent values. This handout presents a five-step workflow and demonstrates reproducible cleaning in R using fictional customer data. The example illustrates how validation and standardization can preserve records without inventing information.
 
-The purpose of data cleaning is not simply to remove incorrect observations, but to identify, investigate, and handle data quality problems systematically. Cleaning decisions should be documented and evaluated to avoid unnecessary information loss [@vandenbroeck2005].
+*Keywords:* data cleaning, R, data quality, business decision-making
 
-R provides useful tools for transforming, validating, and standardizing data in a reproducible way [@wickham2023].
+{{< pagebreak >}}
 
-This handout introduces common data quality problems, presents a practical cleaning workflow, and demonstrates selected data cleaning methods in R using a fictional customer dataset.
+# 1 Introduction
 
-# Common Data Quality Problems
+Business decisions depend on reliable data. Missing values, inconsistent formats and duplicate records can distort analytical results [@rahm2000]. Cleaning involves investigating these problems and selecting appropriate rules rather than automatically deleting observations [@vandenbroeck2005]. This handout asks how R can improve customer data quality while preserving useful information.
 
-Data quality problems can occur during data collection, manual entry, storage, or the integration of different data sources [@rahm2000].
+## 1.1 Common Data Quality Problems
 
-The following table presents common problems and possible cleaning strategies.
-
-| Problem | Example | Possible solution |
+| Problem | Example | Strategy |
 |---|---|---|
-| Missing values | Age = NA | Investigate the missing information |
-| Invalid values | Age = 300 | Validate and mark for review |
-| Inconsistent formats | Berlin, berlin, BERLIN | Standardize text |
-| Duplicate records | A repeated customer entry | Review repeated records |
-| Incorrect data types | Sales stored as text | Convert to the appropriate type |
+| Missing values | Age = NA | Investigate |
+| Invalid values | Age = 300 | Validate |
+| Inconsistent text | Berlin, BERLIN | Standardize |
+| Duplicate records | Repeated customer | Review |
+| Incorrect type | Sales as text | Convert |
 
-: Common data quality problems and illustrative cleaning strategies.
+: Common data quality problems and cleaning strategies.
 
-Not every unusual value is necessarily an error. Before modifying or removing observations, analysts should investigate the context and consider the potential consequences of their cleaning decisions [@vandenbroeck2005].
+# 2 Data Cleaning Methods and Tools in R
 
-For example, an invalid customer age should not be replaced with an invented value. Instead, it can be marked as missing until the correct information becomes available.
+## 2.1 Data Cleaning Workflow
 
+The proposed workflow adapts general cleaning principles [@vandenbroeck2005]: **Inspect** the dataset; **Identify** problems; **Decide** on context-specific rules; **Clean** using suitable functions; and **Verify** the results. Keeping the original data and documenting changes supports reproducibility.
 
-# Data Cleaning Workflow
+## 2.2 R Package Comparison
 
-Data cleaning should follow a systematic process rather than a series of random corrections. Based on general data cleaning principles discussed by @vandenbroeck2005, this handout proposes a practical five-step workflow.
+R supports reproducible data transformation [@wickham2023]. Selected tools are summarized below [@dplyr; @stringr; @janitor].
 
-1. **Inspect:** Examine the structure, variables, data types, and values of the dataset.
-
-2. **Identify:** Detect missing values, invalid entries, inconsistent formats, and other data quality problems.
-
-3. **Decide:** Select an appropriate cleaning strategy based on the context and purpose of the analysis.
-
-4. **Clean:** Apply the selected cleaning rules using suitable functions in R.
-
-5. **Verify:** Check the results and document the changes to ensure that the cleaning process has improved data quality.
-
-This workflow emphasizes that data cleaning requires both technical skills and analytical judgment. Automatically removing every unusual observation may result in unnecessary information loss.
-
-Documenting cleaning decisions also supports transparency and reproducibility, allowing other analysts to understand and repeat the process.
-
-
-# Methods and Tools in R
-
-R provides several functions and packages that support systematic and reproducible data cleaning [@wickham2023].
-
-## Common Data Cleaning Methods
-
-**Handling missing values.** Missing information should be investigated before deciding whether to retain, remove, or replace it. The appropriate strategy depends on the analytical context.
-
-**Data validation.** Validation involves checking whether values satisfy predefined rules. For example, an age of 300 years can be identified as invalid in a customer dataset.
-
-**Standardization.** Standardization ensures that equivalent information is represented consistently. For instance, Berlin, berlin, and BERLIN should use a consistent format.
-
-**Data type conversion.** Variables should have appropriate data types. Numerical information, such as sales revenue, should generally be stored as numeric data.
-
-**Reviewing duplicate records.** Repeated observations should be investigated before removal because they may represent either errors or legitimate transactions.
-
-## Useful R Functions and Packages
-
-| Package | Function | Purpose |
+| Tool | Function | Purpose |
 |---|---|---|
 | Base R | `is.na()` | Detect missing values |
 | Base R | `summary()` | Inspect data |
-| Base R | `as.numeric()` | Convert values to numeric data |
-| dplyr | `mutate()` | Modify variables |
-| dplyr | `if_else()` | Apply conditional rules |
-| stringr | `str_to_title()` | Standardize capitalization |
+| dplyr | `mutate()`, `if_else()` | Modify and validate |
+| stringr | `str_to_title()` | Standardize text |
 | janitor | `clean_names()` | Standardize column names |
 
-: Selected R functions for data inspection and cleaning.
+: Selected R tools for data cleaning.
 
-Packages such as dplyr, stringr, and janitor provide practical tools for implementing data cleaning operations [@dplyr; @stringr; @janitor].
+# 3 Practical Application in R
 
-However, these tools do not replace analytical judgment. The analyst remains responsible for selecting appropriate cleaning rules and evaluating their consequences.
+## 3.1 Business Scenario and Original Data
 
-
-# Practical Example in R
-
-This section demonstrates how data cleaning can improve the consistency and validity of a fictional customer dataset. The example focuses on standardization and validation without deleting customer records.
-
-## Original Dataset
-
-The following dataset contains four customers and four variables: customer name, age, city, and sales.
-
-```{r}
-#| eval: false
-
-library(dplyr)
-library(stringr)
-
-customers <- tibble(
-  customer = c("Anna", "Ben", "Carlos", "Diana"),
-  age = c(25, NA, 300, 30),
-  city = c("Berlin", "berlin", "Hamburg", "BERLIN"),
-  sales = c(100, 200, 150, NA)
-)
-```
+A fictional company wants to analyze customer sales by city and age. Its dataset contains four customers. All values are synthetic and intended for teaching.
 
 | Customer | Age | City | Sales |
 |---|---:|---|---:|
@@ -161,33 +135,32 @@ customers <- tibble(
 
 : Original fictional customer dataset.
 
-The dataset contains three main data quality problems:
+{{< pagebreak >}}
 
-- Missing values in age and sales.
-- An invalid age of 300 years.
-- Inconsistent capitalization of city names.
-
-## Applying Data Cleaning Methods
-
-The following R code applies two cleaning methods: standardization and validation.
+## 3.2 Implementation in R
 
 ```{r}
-#| eval: false
-
+#| eval: true
+#| output: false
+library(dplyr)
+library(stringr)
+customers <- tibble(
+  customer = c("Anna", "Ben", "Carlos", "Diana"),
+  age = c(25, NA, 300, 30),
+  city = c("Berlin", "berlin", "Hamburg", "BERLIN"),
+  sales = c(100, 200, 150, NA)
+)
 cleaned <- customers |>
   mutate(
     city = str_to_title(city),
     age = if_else(age < 0 | age > 120, NA_real_, age)
   )
-
 cleaned
 ```
 
-The function `mutate()` modifies existing variables, while `str_to_title()` standardizes the capitalization of city names. The function `if_else()` applies a conditional validation rule to identify invalid ages [@dplyr; @stringr].
+`mutate()` modifies variables, `str_to_title()` standardizes city names, and `if_else()` applies the illustrative age validation rule [@dplyr; @stringr].
 
-For this illustrative example, ages below zero or above 120 are treated as invalid and replaced with missing values. This rule is an example-specific assumption rather than a universal standard.
-
-## Results After Cleaning
+## 3.3 Results and Managerial Insights
 
 | Customer | Age | City | Sales |
 |---|---:|---|---:|
@@ -196,61 +169,41 @@ For this illustrative example, ages below zero or above 120 are treated as inval
 | Carlos | NA | Hamburg | 150 |
 | Diana | 30 | Berlin | NA |
 
-: Expected customer dataset after applying the cleaning rules.
+: Expected dataset after cleaning.
 
-The city names are now consistent, and the invalid age has been replaced with NA for further investigation.
+All four records are retained. Berlin is now a consistent category, preventing fragmented city-level reporting. Carlos's invalid age is marked for review. Diana's unknown sales must not be interpreted as zero; doing so could distort revenue analysis.
 
-Importantly, all four customer records have been preserved. Existing missing values remain unresolved because additional information is required.
+# 4 Limitations
 
-This example demonstrates that data cleaning can improve data quality without automatically removing observations or inventing information.
+The age range of 0–120 is an illustrative assumption, not a universal rule. Missing values remain unresolved, and capitalization alone cannot correct spelling errors. Duplicate records require contextual review because repeated entries may represent legitimate transactions. The fictional dataset demonstrates a method rather than supporting actual business decisions.
 
-# Interactive Class Exercise: Kahoot!
+# 5 Conclusion
 
-Following the presentation, students will participate in an interactive Kahoot quiz entitled *Data Cleaning Challenge: Can You Fix the Messy Data?*
+Systematic cleaning improves consistency and validity while preserving useful information. R makes the process reproducible, but analysts must verify results and document decisions. Reliable decisions begin with reliable data.
 
-The quiz consists of ten multiple-choice questions addressing missing values, invalid data, inconsistent formats, cleaning workflows, R functions, and data validation.
+# 6 Class Assignment: Kahoot!
 
-Students will access [kahoot.it](https://kahoot.it) using the game PIN provided during the session. The activity will take approximately 7–10 minutes, including feedback.
-
-The learning objective is to apply data cleaning concepts to practical problems and understand their importance for reliable decision-making.
-
-
-
-# Conclusion
-
-Data cleaning is a fundamental step in producing reliable analytical results and supporting informed decision-making.
-
-Common data quality problems, such as missing values, invalid entries, and inconsistent formats, can affect the accuracy and interpretation of an analysis.
-
-A systematic workflow involving inspection, identification, decision-making, cleaning, and verification helps analysts address these problems in a transparent and reproducible manner [@vandenbroeck2005].
-
-R provides practical tools for implementing data cleaning methods efficiently. However, the effectiveness of these tools depends on the analyst's ability to understand the data and select appropriate cleaning strategies [@wickham2023].
-
-Ultimately, data cleaning is not about making a dataset look perfect. It is about making data more reliable, consistent, and suitable for its intended purpose.
-
-Reliable decisions begin with reliable data.
-
+Students will complete *Data Cleaning Challenge: Can You Fix the Messy Data?*, a ten-question individual quiz covering data quality, validation, cleaning workflows and R functions. Visit [kahoot.it](https://kahoot.it) and enter the game PIN provided during class. Allow approximately 7–10 minutes, including feedback.
 
 {{< pagebreak >}}
 
-# References {.unnumbered}
+```{=latex}
+\begingroup
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\singlespacing
+\small
+```
 
-::: {#refs}
-:::
+::: {.callout-tip appearance="simple" icon=false title="Affidavit"}
 
-{{< pagebreak >}}
-
-# Affidavit {.unnumbered}
-
-
-I hereby affirm that this submitted paper was authored unaided and solely by me. Additionally, no other sources than those in the reference list were used. Parts of this paper, including tables and figures, that have been taken either verbatim or analogously from other works have in each case been properly cited with regard to their origin and authorship. This paper either in parts or in its entirety, be it in the same or similar form, has not been submitted to any other examination board and has not been published.
+I hereby affirm that I take responsibility for this submitted paper. AI assistance was used in drafting, revising and formatting the handout. Its use is subject to the lecturer’s approved disclosure requirements. Academic sources are listed in the references. Parts of this paper, including tables and figures, that have been taken either verbatim or analogously from other works have in each case been properly cited with regard to their origin and authorship. This paper has not been submitted to another examination board.
 
 I acknowledge that the university may use plagiarism detection software to check my thesis. I agree to cooperate with any investigation of suspected plagiarism and to provide any additional information or evidence requested by the university.
 
+**Checklist:**
 
-## Checklist {.unnumbered}
-
-- [x] My handout contains 3-5 pages of text (The front page, the affidavit, and the reference list do not count).
+- [ ] My handout contains 3-5 pages of text (The front page, the affidavit, and the reference list do not count).
 - [x] My submission contains the Quarto file of the handout.
 - [x] My submission contains the Quarto file of the presentation.
 - [x] My submission contains the HTML file of the handout.
@@ -260,12 +213,21 @@ I acknowledge that the university may use plagiarism detection software to check
 - [x] The title page of my presentation and handout contain personal details (name, email, matriculation number).
 - [x] My handout contains a bibliography, created using BibTeX with an APA citation style.
 - [x] Either the handout or the presentation contains R code that verifies my expertise in coding.
-- [x] The Affidavit is filled out correctly.
-- [x] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
-- [x] I submitted a pull request to the repository https://github.com/hubchev/make_a_pull_request, where I added my GitHub username and the repository related to this submission to the file https://github.com/hubchev/make_a_pull_request/dadm_ws26.md.
+- [ ] The Affidavit is filled out correctly.
+- [ ] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
+- [x] I submitted a pull request to the repository https://github.com/hubchev/make_a_pull_request, where I added my GitHub username and the repository related to this submission to the file `dadm_ws26.md`.
 
-**Name:** Jose Cayllahua
+Jose Cayllahua, December 9, 2026, Cologne
 
-**Date:** December 9, 2026
+:::
 
-**Place:** Cologne
+```{=latex}
+\endgroup
+```
+
+{{< pagebreak >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
