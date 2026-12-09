@@ -86,7 +86,7 @@ Data cleaning improves the reliability of business analysis by identifying missi
 
 # 1 Introduction
 
-Business decisions depend on reliable data. Missing values, inconsistent formats and duplicate records can distort analytical results [@rahm2000]. Cleaning involves investigating these problems and selecting appropriate rules rather than automatically deleting observations [@vandenbroeck2005]. This handout asks how R can improve customer data quality while preserving useful information.
+Business decisions depend on reliable data. Missing values, inconsistent formats and duplicate records can distort analytical results. Cleaning involves investigating these problems and selecting appropriate rules rather than automatically deleting observations [@rahm2000; @vandenbroeck2005]. This handout asks how R can improve customer data quality while preserving useful information.
 
 ## 1.1 Common Data Quality Problems
 
@@ -104,11 +104,11 @@ Business decisions depend on reliable data. Missing values, inconsistent formats
 
 ## 2.1 Data Cleaning Workflow
 
-The proposed workflow adapts general cleaning principles [@vandenbroeck2005]: **Inspect** the dataset; **Identify** problems; **Decide** on context-specific rules; **Clean** using suitable functions; and **Verify** the results. Keeping the original data and documenting changes supports reproducibility.
+The proposed workflow adapts the general cleaning principles discussed in Section 1: **Inspect** the dataset; **Identify** problems; **Decide** on context-specific rules; **Clean** using suitable functions; and **Verify** the results. Keeping the original data and documenting changes supports reproducibility.
 
 ## 2.2 R Package Comparison
 
-R supports reproducible data transformation [@wickham2023]. Selected tools are summarized below [@dplyr; @stringr; @janitor].
+R supports reproducible data transformation [@wickham2023]. Selected tools are summarized below.
 
 | Tool | Function | Purpose |
 |---|---|---|
@@ -119,6 +119,8 @@ R supports reproducible data transformation [@wickham2023]. Selected tools are s
 | janitor | `clean_names()` | Standardize column names |
 
 : Selected R tools for data cleaning.
+
+*Sources:* @dplyr; @stringr; @janitor.
 
 # 3 Practical Application in R
 
@@ -158,7 +160,7 @@ cleaned <- customers |>
 cleaned
 ```
 
-`mutate()` modifies variables, `str_to_title()` standardizes city names, and `if_else()` applies the illustrative age validation rule [@dplyr; @stringr].
+`mutate()` modifies variables, `str_to_title()` standardizes city names, and `if_else()` applies the illustrative age validation rule. See Table 2 for the package documentation.
 
 ## 3.3 Results and Managerial Insights
 

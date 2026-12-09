@@ -2359,7 +2359,7 @@ padding: 0;
 </section>
 <section id="introduction" class="level1">
 <h1>1 Introduction</h1>
-<p>Business decisions depend on reliable data. Missing values, inconsistent formats and duplicate records can distort analytical results <span class="citation" data-cites="rahm2000">(<a href="#ref-rahm2000" role="doc-biblioref">Rahm &amp; Do, 2000</a>)</span>. Cleaning involves investigating these problems and selecting appropriate rules rather than automatically deleting observations <span class="citation" data-cites="vandenbroeck2005">(<a href="#ref-vandenbroeck2005" role="doc-biblioref">Van den Broeck et al., 2005</a>)</span>. This handout asks how R can improve customer data quality while preserving useful information.</p>
+<p>Business decisions depend on reliable data. Missing values, inconsistent formats and duplicate records can distort analytical results. Cleaning involves investigating these problems and selecting appropriate rules rather than automatically deleting observations <span class="citation" data-cites="rahm2000 vandenbroeck2005">(<a href="#ref-rahm2000" role="doc-biblioref">Rahm &amp; Do, 2000</a>; <a href="#ref-vandenbroeck2005" role="doc-biblioref">Van den Broeck et al., 2005</a>)</span>. This handout asks how R can improve customer data quality while preserving useful information.</p>
 <section id="common-data-quality-problems" class="level2">
 <h2 data-anchor-id="common-data-quality-problems">1.1 Common Data Quality Problems</h2>
 <table class="caption-top table">
@@ -2405,11 +2405,11 @@ padding: 0;
 <h1>2 Data Cleaning Methods and Tools in R</h1>
 <section id="data-cleaning-workflow" class="level2">
 <h2 data-anchor-id="data-cleaning-workflow">2.1 Data Cleaning Workflow</h2>
-<p>The proposed workflow adapts general cleaning principles <span class="citation" data-cites="vandenbroeck2005">(<a href="#ref-vandenbroeck2005" role="doc-biblioref">Van den Broeck et al., 2005</a>)</span>: <strong>Inspect</strong> the dataset; <strong>Identify</strong> problems; <strong>Decide</strong> on context-specific rules; <strong>Clean</strong> using suitable functions; and <strong>Verify</strong> the results. Keeping the original data and documenting changes supports reproducibility.</p>
+<p>The proposed workflow adapts the general cleaning principles discussed in Section 1: <strong>Inspect</strong> the dataset; <strong>Identify</strong> problems; <strong>Decide</strong> on context-specific rules; <strong>Clean</strong> using suitable functions; and <strong>Verify</strong> the results. Keeping the original data and documenting changes supports reproducibility.</p>
 </section>
 <section id="r-package-comparison" class="level2">
 <h2 data-anchor-id="r-package-comparison">2.2 R Package Comparison</h2>
-<p>R supports reproducible data transformation <span class="citation" data-cites="wickham2023">(<a href="#ref-wickham2023" role="doc-biblioref">Wickham et al., 2023</a>)</span>. Selected tools are summarized below <span class="citation" data-cites="dplyr stringr janitor">(<a href="#ref-janitor" role="doc-biblioref">Firke, n.d.</a>; <a href="#ref-dplyr" role="doc-biblioref">Tidyverse, n.d.-a</a>, <a href="#ref-stringr" role="doc-biblioref">n.d.-b</a>)</span>.</p>
+<p>R supports reproducible data transformation <span class="citation" data-cites="wickham2023">(<a href="#ref-wickham2023" role="doc-biblioref">Wickham et al., 2023</a>)</span>. Selected tools are summarized below.</p>
 <table class="caption-top table">
 <caption>Selected R tools for data cleaning.</caption>
 <thead>
@@ -2447,6 +2447,7 @@ padding: 0;
 </tr>
 </tbody>
 </table>
+<p><em>Sources:</em> <span class="citation" data-cites="dplyr">Tidyverse (<a href="#ref-dplyr" role="doc-biblioref">n.d.-a</a>)</span>; <span class="citation" data-cites="stringr">Tidyverse (<a href="#ref-stringr" role="doc-biblioref">n.d.-b</a>)</span>; <span class="citation" data-cites="janitor">Firke (<a href="#ref-janitor" role="doc-biblioref">n.d.</a>)</span>.</p>
 </section>
 </section>
 <section id="practical-application-in-r" class="level1">
@@ -2511,7 +2512,7 @@ padding: 0;
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>cleaned</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>mutate()</code> modifies variables, <code>str_to_title()</code> standardizes city names, and <code>if_else()</code> applies the illustrative age validation rule <span class="citation" data-cites="dplyr stringr">(<a href="#ref-dplyr" role="doc-biblioref">Tidyverse, n.d.-a</a>, <a href="#ref-stringr" role="doc-biblioref">n.d.-b</a>)</span>.</p>
+<p><code>mutate()</code> modifies variables, <code>str_to_title()</code> standardizes city names, and <code>if_else()</code> applies the illustrative age validation rule. See Table 2 for the package documentation.</p>
 </section>
 <section id="results-and-managerial-insights" class="level2">
 <h2 data-anchor-id="results-and-managerial-insights">3.3 Results and Managerial Insights</h2>
